@@ -14,6 +14,21 @@ export type Database = {
   }
   public: {
     Tables: {
+      admins: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       fare_rules: {
         Row: {
           area: string
@@ -65,6 +80,7 @@ export type Database = {
           asked_fare: number | null
           created_at: string
           distance_km: number
+          excluded: boolean
           from_lat: number
           from_lng: number
           id: string
@@ -81,6 +97,7 @@ export type Database = {
           asked_fare?: number | null
           created_at?: string
           distance_km: number
+          excluded?: boolean
           from_lat: number
           from_lng: number
           id?: string
@@ -97,6 +114,7 @@ export type Database = {
           asked_fare?: number | null
           created_at?: string
           distance_km?: number
+          excluded?: boolean
           from_lat?: number
           from_lng?: number
           id?: string
@@ -115,7 +133,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_admin: { Args: never; Returns: boolean }
     }
     Enums: {
       vehicle_type: "cng" | "bus" | "minibus" | "rickshaw" | "van" | "other"

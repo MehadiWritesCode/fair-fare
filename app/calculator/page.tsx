@@ -1,8 +1,11 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import CalculatorClient from "@/components/CalculatorClient";
 
 async function Rules() {
+  await connection();
+
   const supabase = await createClient();
   const { data: rules, error } = await supabase.from("fare_rules").select("*");
 

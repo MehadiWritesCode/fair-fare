@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { FareComparison, FareRule, VehicleType } from "@/types/fare";
 import { calculateFare, compareFare } from "@/lib/fare/calculateFare";
 import { pickRule } from "@/lib/fare/pickRule";
+import { bn, parseNumber } from "@/lib/format";
 import {
   getRoute,
   haversineKm,
@@ -44,22 +45,6 @@ const VERDICT_UI = {
     bar: "bar-bad",
   },
 } as const;
-
-const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
-
-// Accepts Bangla or English digits. Returns null for empty, zero or invalid input.
-function parseNumber(s: string): number | null {
-  const t = s
-    .trim()
-    .replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)))
-    .replace(/,/g, "");
-  if (!t) return null;
-  const n = Number(t);
-  return Number.isFinite(n) && n > 0 ? n : null;
-}
-
-const bn = (n: number, maxFraction = 0) =>
-  n.toLocaleString("bn-BD", { maximumFractionDigits: maxFraction });
 
 type Which = "from" | "to";
 
@@ -225,12 +210,12 @@ export default function CalculatorClient({ rules }: { rules: FareRule[] }) {
         </header>
 
         {/* search */}
-
         <section className="search-card" aria-label="যাত্রাপথ">
           <div className="mobile-bar flex items-center">
             <Link href="/" className="icon-btn" aria-label="হোমে ফিরুন">
               ←
             </Link>
+            <span className="font-display text-lg font-bold">ভাড়া কত?</span>
           </div>
 
           <div className="space-y-2">
@@ -293,7 +278,7 @@ export default function CalculatorClient({ rules }: { rules: FareRule[] }) {
         <section className="sheet" aria-label="ভাড়ার ফলাফল">
           <button
             type="button"
-            className="sheet-handle md:hidden"
+            className="sheet-handle"
             aria-expanded={sheetOpen}
             aria-label={sheetOpen ? "ফলাফল ছোট করুন" : "ফলাফল বড় করুন"}
             onClick={() => setSheetOpen((o) => !o)}
@@ -432,6 +417,10 @@ export default function CalculatorClient({ rules }: { rules: FareRule[] }) {
                   )}
                 </div>
               </details>
+
+              <Link href="/report" className="btn-quiet w-full justify-center">
+                আসল ভাড়া জমা দিন
+              </Link>
 
               {rule && (
                 <p className="muted text-xs leading-relaxed">

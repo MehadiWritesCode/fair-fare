@@ -1,32 +1,5 @@
-import { Suspense } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
-
-async function AuthSection() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return (
-      <Link href="/login" className="btn-quiet">
-        লগইন
-      </Link>
-    );
-  }
-
-  return (
-    <div className="flex items-center gap-3">
-      <span className="muted hidden max-w-48 truncate text-sm sm:inline">
-        {user.email}
-      </span>
-      <form action="/auth/signout" method="post">
-        <button className="btn-quiet">লগআউট</button>
-      </form>
-    </div>
-  );
-}
+import AuthButton from "@/components/AuthButton";
 
 const FEATURES = [
   {
@@ -48,9 +21,7 @@ export default function Home() {
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-5">
       <header className="flex items-center justify-between py-5">
         <span className="font-display text-2xl font-extrabold">ভাড়া কত?</span>
-        <Suspense fallback={<div className="skeleton h-10 w-20" />}>
-          <AuthSection />
-        </Suspense>
+        <AuthButton />
       </header>
 
       <main className="grid flex-1 items-center gap-10 pb-12 md:grid-cols-2 md:gap-14">
@@ -63,9 +34,12 @@ export default function Home() {
             দেখবেন বেশি চাইছেন কি না।
           </p>
 
-          <div className="mt-7">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link href="/calculator" className="btn-primary">
               ভাড়া যাচাই করুন
+            </Link>
+            <Link href="/report" className="btn-quiet">
+              আসল ভাড়া জমা দিন
             </Link>
           </div>
 
