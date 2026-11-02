@@ -540,3 +540,12 @@ body {
   padding: 0 0.7rem;
   font-size: 0.85rem;
 }
+
+.search-card {
+  top: calc(0.75rem + env(safe-area-inset-top));
+}
+@media (min-width: 768px) {
+  .search-card {
+    top: auto;
+  }
+}

@@ -6,6 +6,12 @@ import { createClient } from "@/lib/supabase/server";
 import ReportForm from "@/components/ReportForm";
 import { bn } from "@/lib/format";
 import { VEHICLE_ICONS, VEHICLE_LABELS } from "@/lib/vehicles";
+import type { Metadata } from "next";
+import Footer from "@/components/Footer";
+export const metadata: Metadata = {
+  title: "আসল ভাড়া জমা দিন",
+  robots: { index: false, follow: false },
+};
 
 async function ReportContent() {
   await connection();
@@ -87,6 +93,7 @@ export default function ReportPage() {
       <Suspense fallback={<div className="skeleton" style={{ height: 320 }} />}>
         <ReportContent />
       </Suspense>
+      <Footer />
     </div>
   );
 }

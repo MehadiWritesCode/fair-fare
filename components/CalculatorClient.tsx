@@ -15,6 +15,7 @@ import {
 } from "@/lib/geo/distance";
 import { reverseGeocode, type Place } from "@/lib/geo/geocode";
 import PlaceSearch from "./PlaceSearch";
+import Footer from "./Footer";
 
 const FareMap = dynamic(() => import("./FareMap"), {
   ssr: false,
@@ -446,6 +447,7 @@ export default function CalculatorClient({ rules }: { rules: FareRule[] }) {
                 মানচিত্র © OpenStreetMap contributors। জায়গা খোঁজা: Photon।
                 রুট: OSRM।
               </p>
+              <Footer compact />
             </div>
           </div>
         </section>

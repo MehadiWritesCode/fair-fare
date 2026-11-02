@@ -1,5 +1,7 @@
 import Link from "next/link";
 import AuthButton from "@/components/AuthButton";
+import Logo from "@/components/Logo";
+import Footer from "@/components/Footer";
 
 const FEATURES = [
   {
@@ -20,7 +22,7 @@ export default function Home() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-5">
       <header className="flex items-center justify-between py-5">
-        <span className="font-display text-2xl font-extrabold">ভাড়া কত?</span>
+        <Logo />
         <AuthButton />
       </header>
 
@@ -89,6 +91,7 @@ export default function Home() {
           </div>
         </aside>
       </main>
+      <Footer />
     </div>
   );
 }

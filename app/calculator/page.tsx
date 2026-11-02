@@ -2,7 +2,12 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import CalculatorClient from "@/components/CalculatorClient";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "ভাড়া যাচাই",
+  description: "শুরু ও গন্তব্য বাছুন, সরকারি রেটে ন্যায্য ভাড়া জানুন।",
+};
 async function Rules() {
   await connection();
 

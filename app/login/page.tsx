@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-
+import Footer from "@/components/Footer";
 export default function LoginPage() {
   const signInWithGoogle = async () => {
     const supabase = createClient();
@@ -42,6 +42,7 @@ export default function LoginPage() {
           Google দিয়ে চালিয়ে যান
         </button>
       </main>
+      <Footer />
     </div>
   );
 }
