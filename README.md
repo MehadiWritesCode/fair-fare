@@ -4,7 +4,14 @@
 
 **Check whether a CNG or bus driver is overcharging you, using official government fare rates.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+
+Copyright © 2026 **Md. Mehadi Hasan**.
+
+CGCP is licensed under the [GNU Affero General Public License v3.0](./LICENSE) (AGPL-3.0-only), with additional attribution and naming terms under Section 7 of the AGPL-3.0. See the [NOTICE.md](./NOTICE.md) file for details.
+
+Created by **Md. Mehadi Hasan**.
+
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%26%20Auth-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com)
@@ -12,7 +19,7 @@
 
 ![Fair Fare](app/opengraph-image.png)
 
-**Live demo:** https://YOUR-APP.vercel.app
+**Live demo:** https://rickshaw-bhara.vercel.app
 
 </div>
 
@@ -77,7 +84,7 @@ Admin area (is_admin() checks in the database and in every server action)
 ### 1. Install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/fair-fare.git
+git clone https://github.com/MehadiWritesCode/fair-fare.git
 cd fair-fare
 npm install
 ```
@@ -184,5 +191,5 @@ Released under the [MIT License](LICENSE).
 
 **Md. Mehadi Hasan**
 
-- GitHub: [@YOUR-USERNAME](https://github.com/YOUR-USERNAME)
+- GitHub: [@MehadiWritesCode](https://github.com/MehadiWritesCode)
 - Email: you@example.com
